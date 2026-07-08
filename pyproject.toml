@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quality-inspector"
+version = "0.1.0"
+description = "Enterprise-integrated agentic manufacturing component quality inspector."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.110",
+  "uvicorn>=0.27",
+  "pydantic>=2.7",
+  "langgraph>=0.2",
+  "langchain-aws>=0.2",
+  "langchain-core>=0.3",
+  "boto3>=1.34",
+  "httpx>=0.27",
+  "psycopg[binary]>=3.2",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+quality-inspector = "quality_inspector.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["quality_inspector*"]
+
+[tool.setuptools.package-data]
+quality_inspector = ["ui/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
